@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macOS Sequoia | Pro Workspace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --apple-blue: #007AFF;
+            --apple-purple: #AF52DE;
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-dark: #1d1d1f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(120deg, #ff9a9e 0%, #fad0c4 20%, #fbc2eb 40%, #a18cd1 60%, #84fab0 80%, #8fd3f4 100%);
+            background-size: 300% 300%;
+            animation: mesh-move 18s ease infinite;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+        }
+
+        @keyframes mesh-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- MENU BAR --- */
+        .menu-bar {
+            height: 32px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(50px) saturate(200%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .nav-link { cursor: pointer; transition: opacity 0.2s; opacity: 0.8; }
+        .nav-link:hover { opacity: 1; }
+
+        .ai-pill {
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--apple-blue);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid rgba(0, 122, 255, 0.2);
+        }
+
+        .ai-pill:hover { background: var(--apple-blue); color: white; }
+
+        /* --- WORKSPACE --- */
+        .workspace {
+            flex: 1;
+            padding: 40px 60px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(60px) saturate(210%);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 35px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 25px; }
+
+        .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px; }
+        .mini-app {
+            background: rgba(255,255,255,0.3);
+            padding: 15px; border-radius: 20px;
+            text-align: center; font-size: 12px; font-weight: 600;
+            cursor: pointer; transition: 0.3s;
+        }
+        .mini-app:hover { background: rgba(255,255,255,0.6); transform: translateY(-3px); }
+        .mini-app span { display: block; font-size: 24px; margin-bottom: 5px; }
+
+        /* --- BUTTONS --- */
+        .maple-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 22px;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(45deg, #007AFF, #AF52DE, #FF2D55, #007AFF);
+            background-size: 300% 300%;
+            animation: gradient-shift 5s infinite;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .maple-btn:hover { transform: scale(1.03) translateY(-3px); box-shadow: 0 15px 40px rgba(175, 82, 222, 0.6); }
+
+        /* --- CLOCK & PILLS --- */
+        .clock-large { font-size: 68px; font-weight: 200; letter-spacing: -3px; margin: 10px 0; }
+        .system-pill {
+            background: rgba(0,0,0,0.05);
+            padding: 12px 20px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            display: flex; justify-content: space-between;
+            font-size: 13px; font-weight: 500;
+        }
+
+        /* --- DOCK --- */
+        .dock-container {
+            position: absolute; bottom: 15px; left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(40px);
+            padding: 10px; border-radius: 24px;
+            display: flex; gap: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .dock-icon {
+            width: 50px; height: 50px;
+            background: white; border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; cursor: pointer;
+            transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dock-icon:hover { transform: scale(1.5) translateY(-15px); margin: 0 15px; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="menu-bar">
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <span style="font-size: 18px;"></span>
+            <span class="nav-link">Finder</span>
+            <span class="nav-link" onclick="location.href='terminal.html'">Console</span>
+            <span class="ai-pill" onclick="location.href='app.html'">AI Automation</span>
+        </div>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <span>98% 🔋</span>
+            <span id="top-clock">12:00 PM</span>
+        </div>
+    </nav>
+
+    <main class="workspace">
+        <section class="panel">
+            <h3 style="font-size: 12px; opacity: 0.5; font-weight: 700; letter-spacing: 1px;">SYSTEM RESUME</h3>
+            <div class="clock-large" id="main-clock">00:00:00</div>
+            <p style="color: var(--apple-blue); font-weight: 600; margin-bottom: 30px;">Monday, March 23</p>
+
+            <div class="system-pill">
+                <span>CPU Load</span>
+                <span style="color: var(--apple-blue);">14.2%</span>
+            </div>
+            <div class="system-pill">
+                <span>Unified Memory</span>
+                <span style="color: var(--apple-purple);">74.2 GB</span>
+            </div>
+            <div class="system-pill">
+                <span>Network Integrity</span>
+                <span style="color: #34C759;">Secure</span>
+            </div>
+        </section>
+
+        <div class="ai-stack">
+            <section class="panel">
+                <h3 style="font-size: 12px; opacity: 0.5; font-weight: 700; margin-bottom: 15px; letter-spacing: 1px;">LAUNCHPAD</h3>
+                <div class="app-grid">
+                    <div class="mini-app" onclick="window.open('https://github.com')"><span>📂</span>Code</div>
+                    <div class="mini-app" onclick="window.open('https://figma.com')"><span>🎨</span>Design</div>
+                    <div class="mini-app" onclick="location.href='terminal.html'"><span>💻</span>Terminal</div>
+                    <div class="mini-app" onclick="window.open('https://notion.so')"><span>📝</span>Notes</div>
+                    <div class="mini-app" onclick="window.open('https://slack.com')"><span>💬</span>Slack</div>
+                    <div class="mini-app"><span>⏳</span>More</div>
+                </div>
+            </section>
+
+            <section class="panel ai-center">
+                <div style="font-size: 40px; margin-bottom: 10px;">✨</div>
+                <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 5px;">Maple Intelligence</h2>
+                <p style="font-size: 13px; opacity: 0.7; margin-bottom: 20px;">Ready for automated operations.</p>
+                <button class="maple-btn" onclick="location.href='app.html'">
+                    Open AI Automation
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <div class="dock-container">
+        <div class="dock-icon" title="Finder">📂</div>
+        <div class="dock-icon" title="Safari">🌐</div>
+        <div class="dock-icon" title="Photos">🖼️</div>
+        <div class="dock-icon" title="Terminal" onclick="location.href='aai.html'">💻</div>
+        <div class="dock-icon" title="Settings">⚙️</div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById("top-clock").innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            document.getElementById("main-clock").innerText = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>

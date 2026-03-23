@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macOS Sequoia | Strategic Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --apple-blue: #007AFF;
+            --apple-pink: #ff9a9e;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-dark: #1d1d1f;
+            --text-gray: #424245;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            height: 100vh;
+            /* Official-style macOS Sequoia Pink/Peach/Lavender Mesh */
+            background: linear-gradient(120deg, #ff9a9e 0%, #fad0c4 25%, #fbc2eb 50%, #a1c4fd 75%, #c2e9fb 100%);
+            background-size: 300% 300%;
+            animation: mesh-move 20s ease-infinite;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+        }
+
+        @keyframes mesh-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- MENU BAR --- */
+        .menu-bar {
+            height: 32px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(40px) saturate(200%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+        }
+
+        /* --- VIEWPORT --- */
+        .viewport {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            scrollbar-width: none;
+        }
+        .viewport::-webkit-scrollbar { display: none; }
+
+        /* --- STRATEGIC PROPOSAL CARD --- */
+        .proposal-card {
+            width: 100%;
+            max-width: 900px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(60px) saturate(210%);
+            border: 1px solid var(--glass-border);
+            border-radius: 35px;
+            padding: 45px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Intelligence Aura Effect */
+        .proposal-card::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 37px;
+            padding: 2px;
+            background: linear-gradient(45deg, #007AFF, #AF52DE, #FF2D55, #007AFF);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.3;
+            animation: aura-glow 5s linear infinite;
+        }
+
+        @keyframes aura-glow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .header-tag {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--apple-blue);
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-narrative {
+            font-size: 21px;
+            line-height: 1.6;
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+        }
+
+        /* --- DYNAMIC FLOWCHART GRID --- */
+        .logic-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .logic-node {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .node-label {
+            font-size: 9px;
+            color: #AF52DE;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .conclusion-note {
+            font-size: 16px;
+            line-height: 1.5;
+            font-weight: 400;
+            color: var(--text-gray);
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 30px;
+        }
+
+        /* --- COMMAND DOCK --- */
+        .dock {
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+        }
+
+        .dock-btn {
+            background: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dock-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .dock-btn.intelligence {
+            background: var(--apple-blue);
+            color: white;
+        }
+
+        .typing-cursor::after { content: " |"; animation: blink 0.8s infinite; color: var(--apple-blue); }
+        @keyframes blink { 50% { opacity: 0; } }
+
+    </style>
+</head>
+<body>
+
+    <nav class="menu-bar">
+        <div style="display: flex; gap: 20px;">
+            <span></span>
+            <span>Maple Intelligence</span>
+            <span style="font-weight: 400; opacity: 0.6;">Strategic Consultant</span>
+        </div>
+        <div style="display: flex; gap: 15px;">
+            <span id="clock">12:00 PM</span>
+        </div>
+    </nav>
+
+    <div class="viewport" id="viewport">
+        <div class="proposal-card">
+            <div class="header-tag">Awaiting Approval</div>
+            <div class="main-narrative">Good evening, Sir. I have parsed the current system telemetry. I can suggest three distinct trajectories for our next operation. Which path would you like me to outline?</div>
+        </div>
+    </div>
+
+    <footer class="dock">
+        <button class="dock-btn" onclick="propose('Architecture')">📐 System Architecture</button>
+        <button class="dock-btn" onclick="propose('Workflow')">⚡ Workflow Speed</button>
+        <button class="dock-btn intelligence" onclick="propose('Defense')">🛡️ Security Perimeter</button>
+    </footer>
+
+    <script>
+        async function typeText(element, text, speed = 10) {
+            return new Promise(resolve => {
+                let i = 0;
+                element.classList.add('typing-cursor');
+                const timer = setInterval(() => {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        document.getElementById('viewport').scrollTop = document.getElementById('viewport').scrollHeight;
+                        i++;
+                    } else {
+                        clearInterval(timer);
+                        element.classList.remove('typing-cursor');
+                        resolve();
+                    }
+                }, speed);
+            });
+        }
+
+        async function propose(type) {
+            const viewport = document.getElementById('viewport');
+            const card = document.createElement('div');
+            card.className = 'proposal-card';
+
+            let content = {
+                title: "",
+                p1: "",
+                nodes: [],
+                p2: ""
+            };
+
+            if(type === 'Architecture') {
+                content.title = "Trajectory: Scalable Infrastructure";
+                content.p1 = "We could potentially restructure our cloud footprint by implementing a multi-region failover cluster. This trajectory would allow the system to maintain 100% availability even during localized outages, essentially future-proofing the platform for 10x growth.";
+                content.nodes = [
+                    {t: "Analysis", c: "Map server load balance..."},
+                    {t: "Design", c: "Propose Edge-node locations..."},
+                    {t: "Latency", c: "Measure response delta..."},
+                    {t: "Outcome", c: "Achieve sub-5ms global ping."}
+                ];
+                content.p2 = "This path would require a temporary diversion of resources to the DevOps cluster, but the long-term benefit of absolute uptime is statistically the most sound strategic move.";
+            } else if(type === 'Workflow') {
+                content.title = "Trajectory: Optimized Neural-Sprint";
+                content.p1 = "There is an opportunity to streamline your current dev-cycle by integrating an automated CI/CD pipeline with AI-driven code reviews. This could potentially shave 3 hours off our daily deployment window by catching logic errors before they hit the staging environment.";
+                content.nodes = [
+                    {t: "Baseline", c: "Audit current commit logs..."},
+                    {t: "Automate", c: "Drafting script triggers..."},
+                    {t: "Test", c: "Unit-test simulations..."},
+                    {t: "Boost", c: "32% faster push-to-live."}
+                ];
+                content.p2 = "By following this logic, we would be prioritizing rapid iteration. It's a high-speed approach that would likely result in an accelerated feature-release schedule for Q2.";
+            } else {
+                content.title = "Trajectory: Zero-Trust Perimeter";
+                content.p1 = "Considering the current digital landscape, we might want to consider a Zero-Trust security model. I can outline a path where every system request—internal or external—requires a rotating cryptographic handshake, effectively neutralizing any lateral movement from bad actors.";
+                content.nodes = [
+                    {t: "Scan", c: "Identify all entry points..."},
+                    {t: "Encrypt", c: "Apply AES-256 protocols..."},
+                    {t: "Verify", c: "Shift to MFA handshakes..."},
+                    {t: "Lock", c: "Finalize total perimeter."}
+                ];
+                content.p2 = "Choosing this strategy would mean sacrificing a small amount of internal convenience for a near-impenetrable defensive wall. I recommend this if data integrity is our current highest priority.";
+            }
+
+            card.innerHTML = `<div class="header-tag">${content.title}</div>`;
+            const p1 = document.createElement('div');
+            p1.className = 'main-narrative';
+            card.appendChild(p1);
+            viewport.appendChild(card);
+
+            await typeText(p1, content.p1);
+
+            const grid = document.createElement('div');
+            grid.className = 'logic-grid';
+            card.appendChild(grid);
+
+            for(const n of content.nodes) {
+                const node = document.createElement('div');
+                node.className = 'logic-node';
+                node.innerHTML = `<span class="node-label">${n.t}</span>`;
+                grid.appendChild(node);
+                await typeText(node, n.c, 5);
+            }
+
+            const p2 = document.createElement('div');
+            p2.className = 'conclusion-note';
+            card.appendChild(p2);
+            await typeText(p2, content.p2);
+        }
+
+        function updateTime() {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
